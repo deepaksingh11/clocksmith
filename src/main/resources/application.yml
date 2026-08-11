@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: clocksmith
+  datasource:
+    url: jdbc:postgresql://localhost:55432/clocksmith
+    username: clocksmith
+    password: clocksmith
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+clocksmith:
+  scheduler:
+    tick-interval-ms: 1000
+    claim-batch-size: 50
+    catch-up-max-occurrences: 100
+
+logging:
+  level:
+    com.clocksmith: INFO
