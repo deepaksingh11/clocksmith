@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clocksmith
+      POSTGRES_PASSWORD: clocksmith
+      POSTGRES_DB: clocksmith
+    ports:
+      - "55432:5432" # non-default host port: 5432 is a common local collision
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clocksmith"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
